@@ -141,9 +141,31 @@ p { font-size: 16px; color: var(--text-muted); line-height: 26px; margin-bottom:
 .header__logo a { display: inline-block; }
 .header__logo img { height: 50px; width: auto; }
 
-nav ul { display: flex; gap: 0; }
+nav ul { display: flex; gap: 0; align-items: center; }
 nav ul li { list-style: none; display: inline-block; margin-left: 45px; position: relative; }
 nav ul li:last-child { margin-left: 0; }
+
+.lang-btn {
+  background: var(--accent);
+  color: var(--text-light);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Cairo', sans-serif;
+  margin-right: 15px;
+}
+
+.lang-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+.mobile-lang {
+  display: none;
+}
 
 nav ul li a {
   font-size: 15px;
@@ -269,6 +291,35 @@ nav ul li a.active::after { transform: scale(1); }
 .primary-btn:hover::before { height: 100%; width: 100%; }
 .primary-btn:hover::after { height: 100%; width: 100%; }
 .primary-btn:hover { color: var(--text-light); }
+
+/* Gallery after hero */
+.gallery-section {
+  padding: 60px 0;
+  background: var(--primary);
+}
+
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-list__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 4/3;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+}
+
+.gallery-list__item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
 
 /* About */
 .about { padding: 100px 0; background: var(--primary); }
@@ -547,7 +598,12 @@ nav ul li a.active::after { transform: scale(1); }
 @media (max-width: 992px) {
   .hero__text h2 { font-size: 40px; }
   .work__gallery { grid-template-columns: repeat(2, 1fr); }
-  .partners__content h2 { font-size: 32px; }
+  .gallery-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .lang-btn.desktop { display: none; }
+  .mobile-lang { display: block; }
 }
 
 @media (max-width: 768px) {

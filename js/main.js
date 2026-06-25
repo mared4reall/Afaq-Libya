@@ -66,6 +66,30 @@ $(document).ready(function () {
     observer.observe(el);
   });
 
+  // Language toggle
+  let currentLang = 'ar';
+  const langToggle = document.getElementById('langToggle');
+  const langToggleMobile = document.getElementById('langToggleMobile');
+
+  function toggleLang() {
+    if (currentLang === 'ar') {
+      document.documentElement.setAttribute('dir', 'ltr');
+      document.documentElement.setAttribute('lang', 'en');
+      langToggle.textContent = 'العربية';
+      langToggleMobile.textContent = 'العربية';
+      currentLang = 'en';
+    } else {
+      document.documentElement.setAttribute('dir', 'rtl');
+      document.documentElement.setAttribute('lang', 'ar');
+      langToggle.textContent = 'EN';
+      langToggleMobile.textContent = 'EN';
+      currentLang = 'ar';
+    }
+  }
+
+  langToggle?.addEventListener('click', toggleLang);
+  langToggleMobile?.addEventListener('click', toggleLang);
+
   // Smooth scroll
   $('a[href^="#"]').on('click', function (e) {
     e.preventDefault();
